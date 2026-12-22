@@ -2,7 +2,7 @@
 name: Spotmusic Frontend Pipeline
 
 # Evento que irá acionar a pipeline
-on: 
+on:
   push:
     branches:
       - main
@@ -18,14 +18,13 @@ jobs:
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           ARTIFACT_REGISTRY:  ${{ secrets.ARTIFACT_REGISTRY}}
-        run: | 
-          echo '${{ secrets.GOOGLE_CREDENTIALS }}' > key.json
-          cat key.json | docker login -u _json_key --password-stdin ${{ secrets.ARTIFACT_REGISTRY }}
+        run: |
+          printf '%s' "$GOOGLE_CREDENTIALS" | docker login -u _json_key --password-stdin "$ARTIFACT_REGISTRY"
 
       - name: Build Image & Push
-        env: 
+        env:
           ARTIFACT_REGISTRY_REPO: ${{ secrets.ARTIFACT_REGISTRY_REPO }}
-        run: | 
+        run: |
           docker build -t ${{ secrets.ARTIFACT_REGISTRY_REPO }}/frontend:latest --build-arg BACKEND_URL=${{ secrets.BACKEND_URL}} .
           docker push ${{ secrets.ARTIFACT_REGISTRY_REPO }}/frontend:latest
 

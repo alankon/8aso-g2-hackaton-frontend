@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+key.json
+credentials*.json
+*.p12
+*.log
+node_modules/
+__pycache__/
+*.pyc
+build/

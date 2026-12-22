@@ -5,7 +5,7 @@ COPY . .
 
 ARG BACKEND_URL
 
-RUN  sed -i "s|\$BACKEND_URL|${BACKEND_URL} |g" ./src/App.js
+RUN  sed -i "s|\$BACKEND_URL|${BACKEND_URL}|g" ./src/App.js
 
 RUN yarn
 RUN yarn build
