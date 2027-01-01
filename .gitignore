@@ -10,3 +10,10 @@ node_modules/
 __pycache__/
 *.pyc
 build/
+
+# Configuração reservada
+*.tfvars*
+*.tfstate*
+.terraform/
+private/
+*.kubeconfig

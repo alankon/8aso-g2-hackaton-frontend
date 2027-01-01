@@ -12,3 +12,8 @@ __pycache__/
 build/
 .git
 .github
+
+private/
+*.tfvars*
+*.tfstate*
+*.kubeconfig
